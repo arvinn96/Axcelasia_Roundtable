@@ -2,24 +2,7 @@
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 
-const DIGITAL_AREAS = [
-  "Finance automation",
-  "Operations and intelligent workflows",
-  "People and workforce productivity",
-  "Risk, governance and compliance",
-  "Data and business intelligence",
-  "Enterprise knowledge management",
-  "AI-powered content and video creation",
-  "Digital and AI transformation strategy",
-];
-const ESG_AREAS = [
-  "ESG strategy and roadmap",
-  "Sustainability reporting and disclosures",
-  "Climate risk and carbon management",
-  "ESG governance and regulatory compliance",
-  "ESG data management and digitalisation",
-];
-const SERVICES = ["Digital Transformation & AI Solutions", "ESG & Sustainability Advisory"];
+import { DIGITAL_AREAS, ESG_AREAS, SERVICES } from "../lib/feedback-options";
 
 function Rating({ name, label, low, high }: { name: string; label: string; low: string; high: string }) {
   return (

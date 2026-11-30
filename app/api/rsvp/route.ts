@@ -1,11 +1,11 @@
 import { saveRegistration } from "../../../db";
 import { isSameOrigin } from "../../../lib/request-origin";
-import { RSVP_OPEN } from "../../../lib/rsvp-status";
+import { RSVP_OPEN, FEEDBACK_OPEN } from "../../../lib/rsvp-status";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  if (!RSVP_OPEN)
+  if (!RSVP_OPEN || FEEDBACK_OPEN)
     return Response.json({ error: "RSVP is now closed. Registration has reached full capacity." }, { status: 410 });
   if (!isSameOrigin(request))
     return Response.json({ error: "Please submit from the RSVP page." }, { status: 403 });

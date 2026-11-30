@@ -4,7 +4,7 @@ import type { Registration as StoredRegistration } from "../lib/rsvp-filters";
 // One pool per server process; reused across requests (and across hot reloads in dev).
 const globalForDb = globalThis as unknown as { pgPool?: Pool; schemaReady?: Promise<void> };
 
-function getPool(): Pool {
+export function getPool(): Pool {
   if (!process.env.DATABASE_URL) {
     throw new Error("DATABASE_URL is not set. Attach a Postgres database to this service.");
   }
@@ -13,7 +13,7 @@ function getPool(): Pool {
 }
 
 // Creates the registrations table on first use, so no separate migration step is needed.
-function ensureSchema(pool: Pool): Promise<void> {
+export function ensureSchema(pool: Pool): Promise<void> {
   globalForDb.schemaReady ??= pool
     .query(
       `CREATE TABLE IF NOT EXISTS registrations (
